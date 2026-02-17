@@ -1,0 +1,65 @@
+{
+  "agent_name": "Project Tracker Coordinator",
+  "agent_id": "69944693eba02103fb1d41da",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "ProjectTrackerResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "tracker_summary": {
+            "type": "object",
+            "properties": {
+              "total_projects": { "type": "number" },
+              "total_channels_scanned": { "type": "number" },
+              "total_messages_analyzed": { "type": "number" },
+              "generated_at": { "type": "string" }
+            },
+            "required": ["total_projects", "total_channels_scanned", "total_messages_analyzed", "generated_at"],
+            "additionalProperties": false
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "project_name": { "type": "string" },
+                "status": { "type": "string" },
+                "dependency_owner": { "type": "string" },
+                "blocker": { "type": "string" },
+                "action_items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "task": { "type": "string" },
+                      "assignee": { "type": "string" }
+                    },
+                    "required": ["task", "assignee"],
+                    "additionalProperties": false
+                  }
+                },
+                "expected_delivery_date": { "type": "string" },
+                "last_activity_date": { "type": "string" },
+                "last_update_summary": { "type": "string" },
+                "conversation_excerpts": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              },
+              "required": ["project_name", "status", "dependency_owner", "blocker", "action_items", "expected_delivery_date", "last_activity_date", "last_update_summary", "conversation_excerpts"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["tracker_summary", "projects"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

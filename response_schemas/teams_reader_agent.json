@@ -1,0 +1,48 @@
+{
+  "agent_name": "Teams Reader Agent",
+  "agent_id": "699446700c6f10d89cc2442b",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "TeamsReaderResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "channels_scanned": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "team_name": { "type": "string" },
+                "channel_name": { "type": "string" },
+                "messages": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sender": { "type": "string" },
+                      "timestamp": { "type": "string" },
+                      "content": { "type": "string" }
+                    },
+                    "required": ["sender", "timestamp", "content"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["team_name", "channel_name", "messages"],
+              "additionalProperties": false
+            }
+          },
+          "total_messages_fetched": { "type": "number" },
+          "scan_timestamp": { "type": "string" }
+        },
+        "required": ["channels_scanned", "total_messages_fetched", "scan_timestamp"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

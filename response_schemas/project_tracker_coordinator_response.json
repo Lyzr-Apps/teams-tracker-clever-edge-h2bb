@@ -1,0 +1,64 @@
+{
+  "agent_name": "Project Tracker Coordinator",
+  "agent_id": "69944693eba02103fb1d41da",
+  "description": "Coordinates the end-to-end workflow: sends channel list to Teams Reader Agent, passes raw conversations to Status Analyzer Agent, aggregates all project statuses into a single structured tracking sheet",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "tracker_summary": {
+      "total_projects": "number",
+      "total_channels_scanned": "number",
+      "total_messages_analyzed": "number",
+      "generated_at": "string"
+    },
+    "projects": [
+      {
+        "project_name": "string",
+        "status": "string",
+        "dependency_owner": "string",
+        "blocker": "string",
+        "action_items": [
+          {
+            "task": "string",
+            "assignee": "string"
+          }
+        ],
+        "expected_delivery_date": "string",
+        "last_activity_date": "string",
+        "last_update_summary": "string",
+        "conversation_excerpts": [
+          "string"
+        ]
+      }
+    ]
+  },
+  "example_response": {
+    "tracker_summary": {
+      "total_projects": 0,
+      "total_channels_scanned": 0,
+      "total_messages_analyzed": 0,
+      "generated_at": "sample string"
+    },
+    "projects": [
+      {
+        "project_name": "sample string",
+        "status": "sample string",
+        "dependency_owner": "sample string",
+        "blocker": "sample string",
+        "action_items": [
+          {
+            "task": "sample string",
+            "assignee": "sample string"
+          }
+        ],
+        "expected_delivery_date": "sample string",
+        "last_activity_date": "sample string",
+        "last_update_summary": "sample string",
+        "conversation_excerpts": [
+          "sample string"
+        ]
+      }
+    ]
+  }
+}

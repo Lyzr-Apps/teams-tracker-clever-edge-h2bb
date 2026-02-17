@@ -1,0 +1,56 @@
+{
+  "agent_name": "Status Analyzer Agent",
+  "agent_id": "69944682dde39d5b618f718a",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "StatusAnalyzerResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "project_name": { "type": "string" },
+                "status": { "type": "string" },
+                "dependency_owner": { "type": "string" },
+                "blocker": { "type": "string" },
+                "action_items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "task": { "type": "string" },
+                      "assignee": { "type": "string" }
+                    },
+                    "required": ["task", "assignee"],
+                    "additionalProperties": false
+                  }
+                },
+                "expected_delivery_date": { "type": "string" },
+                "last_activity_date": { "type": "string" },
+                "last_update_summary": { "type": "string" },
+                "conversation_excerpts": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              },
+              "required": ["project_name", "status", "dependency_owner", "blocker", "action_items", "expected_delivery_date", "last_activity_date", "last_update_summary", "conversation_excerpts"],
+              "additionalProperties": false
+            }
+          },
+          "total_projects_found": { "type": "number" },
+          "analysis_timestamp": { "type": "string" }
+        },
+        "required": ["projects", "total_projects_found", "analysis_timestamp"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

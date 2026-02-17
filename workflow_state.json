@@ -1,0 +1,16 @@
+{
+  "agents": {
+    "project_tracker_coordinator": {
+      "agent_id": "69944693eba02103fb1d41da",
+      "type": "manager"
+    },
+    "teams_reader_agent": {
+      "agent_id": "699446700c6f10d89cc2442b",
+      "type": "sub-agent"
+    },
+    "status_analyzer_agent": {
+      "agent_id": "69944682dde39d5b618f718a",
+      "type": "sub-agent"
+    }
+  }
+}
